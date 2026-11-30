@@ -27,6 +27,7 @@ audit_exports = {
     'SubdiffusiveProcess.AuditExports.cutoff_extrema_moments',
     'SubdiffusiveProcess.AuditExports.deletion_packageClosure',
     'SubdiffusiveProcess.AuditExports.folded_iteration_energy_and_tail',
+    'SubdiffusiveProcess.AuditExports.folded_iteration_energy_and_tail_all',
     'SubdiffusiveProcess.AuditExports.folded_iteration_minimal_scale_tail',
     'SubdiffusiveProcess.AuditExports.foldingComparison',
     'SubdiffusiveProcess.AuditExports.limiting_good_cell_witness',
