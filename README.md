@@ -9,9 +9,9 @@ A machine-checked **Lean 4** formalization of the paper
 > [*Anomalous scaling limit of a Brownian particle in a log-correlated potential*](https://arxiv.org/abs/2610.12335),
 > arXiv:2610.12335 (2026).
 
-The paper studies how a weak, log-correlated random potential changes the motion of a Brownian particle in `ℝᵈ`.
-The particle spreads more slowly than Brownian motion, and its rescaled path converges to a singular, non-Gaussian diffusion.
-Lean proves Theorems A–C under the assumptions of the paper's model. The literature results they use are proved here or in the dependencies.
+The paper studies a Brownian particle in `ℝᵈ`, `d ≥ 2`, whose drift is the gradient of a log-correlated random potential.
+At weak disorder the rescaled particle converges in law to a diffusion whose path law is singular with respect to Brownian motion. The paper computes the scaling exponent in dimension two.
+Lean proves Theorems A–C under the paper's hypotheses, using results proved in this repository and its dependencies.
 
 The paper's source, bibliography, figures and compiled PDF are included under
 [`paper/`](paper/).
