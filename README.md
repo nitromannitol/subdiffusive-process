@@ -6,16 +6,12 @@
 A machine-checked **Lean 4** formalization of the paper
 
 > Scott Armstrong, Ahmed Bou-Rabee and Tuomo Kuusi,
-> *Anomalous scaling limit of a Brownian particle in a log-correlated potential*
-> (preprint forthcoming).
+> [*Anomalous scaling limit of a Brownian particle in a log-correlated potential*](https://arxiv.org/abs/2610.12335),
+> arXiv:2610.12335 (2026).
 
-The paper studies a Brownian particle in `ℝᵈ`, `d ≥ 2`, driven by the gradient of a
-log-correlated random potential of small strength. It proves that the particle is
-subdiffusive and that its rescaled motion converges to a singular, non-Gaussian diffusion.
-The three main theorems of the paper are proved, in the form in which its introduction
-states them, **for every random environment that satisfies the paper's standing
-assumptions**. Nothing else is assumed: everything they use, including the facts the paper
-cites from the literature, is in mathlib or in the two libraries below, or is proved here.
+The paper studies how a weak, log-correlated random potential changes the motion of a Brownian particle in `ℝᵈ`.
+The particle spreads more slowly than Brownian motion, and its rescaled path converges to a singular, non-Gaussian diffusion.
+Lean proves Theorems A–C under the assumptions of the paper's model. The literature results they use are proved here or in the dependencies.
 
 The paper's source, bibliography, figures and compiled PDF are included under
 [`paper/`](paper/).
@@ -123,16 +119,12 @@ stopping times of the usual augmentation, and the pre-limit processes are fixed 
 elliptic resolvents. The Lean statement of Theorem B also asserts that the two Dirichlet
 problems have unique weak solutions, which the paper takes for granted.
 
-## What is assumed
+## Auxiliary SDE theorem
 
-Nothing, for the main theorems. One further theorem identifies the cutoff diffusions with
-the solutions of the stochastic differential equation
-`dX = ā_N⁻¹ ∇ψ_N(X) dt + √(2/ā_N) dW`, the form of `dX = ∇ log a(X) dt + √2 dW` for the
-cutoff coefficient with its time normalization by `ā_N`. This is
-`SubdiffusiveProcess.SDE.cutoff_solution_law`: almost surely, for every `N` and every starting
-point, the equation has a strong solution and every strong solution has the cutoff path law.
-The main theorems do not use it. It takes as hypotheses three standard results that are not
-in mathlib, stated in [`SubdiffusiveProcess/SDE/Inputs.lean`](SubdiffusiveProcess/SDE/Inputs.lean):
+The auxiliary theorem concerns the equation `dX = ā_N⁻¹ ∇ψ_N(X) dt + √(2/ā_N) dW`.
+Under [three additional hypotheses](SubdiffusiveProcess/SDE/Inputs.lean),
+[`cutoff_solution_law`](SubdiffusiveProcess/SDE/Cutoff.lean) proves that strong solutions exist and that every strong solution has the cutoff diffusion law.
+This holds almost surely for every cutoff `N` and starting point.
 
 - strong existence and pathwise uniqueness for a locally Lipschitz drift of linear growth
   (Ikeda and Watanabe, Chapter IV, §§2–3, and Karatzas and Shreve, Theorems 5.2.5 and 5.2.9),
@@ -161,7 +153,7 @@ in mathlib, stated in [`SubdiffusiveProcess/SDE/Inputs.lean`](SubdiffusiveProces
    diffusions constructed from weak elliptic resolvents, described by their analytic path
    laws. The main theorems make no statement about a Brownian motion `W` or an Itô
    integral; the identification with the stochastic differential equation is described in
-   [What is assumed](#what-is-assumed).
+   [Auxiliary SDE theorem](#auxiliary-sde-theorem).
 3. **Versions on null sets.** Theorem A uses versions defined in every environment. The
    limiting kernel is replaced by the law of a constant path on a measurable null set of
    environments, and a cutoff semigroup is the identity outside the probability-one event
@@ -238,18 +230,8 @@ in mathlib, stated in [`SubdiffusiveProcess/SDE/Inputs.lean`](SubdiffusiveProces
   (see [Building](#building)).
 - **The paper is part of the repository.** The statement map refers to the version in
   [`paper/`](paper/), pinned to `6532069f529ce5e4499526a1267309c7db9dee22`.
-- **Continuous integration.** There are three workflows. **CI** builds the library and
-  checks the axiom reports; it runs on pushes to `main` that change code or build
-  configuration. After each successful CI run on `main`, **Comparator inputs** packs that
-  build as the prebuilt inputs of the comparator and, if the commit is still the head of
-  `main`, starts **Comparator audit**, which checks all three challenge/solution pairs. All
-  three can be started manually from the
-  [Actions page](https://github.com/nitromannitol/subdiffusive-process/actions); the
-  comparator workflow then takes the SHA-256 of the manifest of the prebuilt inputs.
-
-The library contains 5,891 Lean files with 1,594,093 physical lines,
-on top of mathlib, CoarseGraining and MarkovProcess. The comparator sources are counted
-separately.
+- **Continuous integration.** CI builds the library and checks the axiom reports. The comparator
+  audits the three challenge and solution pairs. [Workflows](https://github.com/nitromannitol/subdiffusive-process/actions) · [Build artifacts](CI_ARTIFACTS.md)
 
 ## Building
 
@@ -286,7 +268,7 @@ python3 scripts/check_axioms.py .lake/axioms-audit.log
 
 To build the paper, run `latexmk -pdf multifractal.tex` in [`paper/`](paper/).
 
-## Running the comparators
+### Running the comparators
 
 Each comparator pair has a configuration `SubdiffusiveProcessAudit/<Pair>/comparator.json`
 that permits exactly `propext`, `Classical.choice` and `Quot.sound`. The comparator checks
