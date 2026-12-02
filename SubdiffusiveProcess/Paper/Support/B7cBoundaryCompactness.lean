@@ -247,6 +247,206 @@ theorem aux_mfd_prop_boundary_cluster_unique
 
 /-- Compactness and cellwise harmonic uniqueness construct the full L2
 limit. This auxiliary has no supplied limit, convergence or uniqueness premise. -/
+theorem aux_mfd_prop_boundary_solution_limit_of_controls
+    (d : ℕ)
+    (hd : 2 ≤ d)
+    (z : SpatialCoordinates d)
+    (r : ℝ)
+    (h3r : 0 < 3 * r)
+    (S : ResponseSpace (centeredCube z (3 * r) h3r))
+    (hS : S.space = killedSobolevGraph (centeredCube z (3 * r) h3r))
+    (a : ℕ → SpatialCoordinates d → ℝ)
+    (aC : ℕ → PositiveCoefficient (centeredCube z (3 * r) h3r))
+    (hacont : ∀ n : ℕ, ContinuousOn (a n)
+      (closure (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))))
+    (haC : ∀ n : ℕ,
+      ((aC n).val : SpatialCoordinates d → ℝ)
+        =ᵐ[volume.restrict (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))]
+          a n)
+    (UN : ℕ → H1Function
+      (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d)))
+    (UNS : ℕ → S.space)
+    (hUNrep : ∀ n : ℕ,
+      (UNS n : SobolevData (centeredCube z (3 * r) h3r)) =
+        sobolevDataOfH1 (UN n))
+    (hcellsub : ∀ k : OddGridIndex d (triadicHalf 1),
+      (oddGridCell z (3 * r) h3r (triadicHalf 1) k : Set (SpatialCoordinates d)) ⊆
+        (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d)))
+    (hUNharm : ∀ (n : ℕ) (k : OddGridIndex d (triadicHalf 1)),
+      IsWeaklyHarmonicOn (a n)
+        (oddGridCell z (3 * r) h3r (triadicHalf 1) k : Set (SpatialCoordinates d))
+        ((UN n).restrict (oddGridCell z (3 * r) h3r (triadicHalf 1) k).isOpen
+          (hcellsub k)))
+    (beta : SpatialCoordinates d → ℝ)
+    (hUNcellb : ∀ (n : ℕ) (k : OddGridIndex d (triadicHalf 1)),
+      ∀ x ∈ frontier (oddGridCell z (3 * r) h3r (triadicHalf 1) k :
+        Set (SpatialCoordinates d)),
+        (UN n).toFun x = beta x)
+    (alpha : ℝ) (halpha : 0 < alpha)
+    (Bcell Hcell : OddGridIndex d (triadicHalf 1) → ℝ)
+    (hCellEnergy : ∀ (n : ℕ) (k : OddGridIndex d (triadicHalf 1)),
+      energy (a n)
+        (oddGridCell z (3 * r) h3r (triadicHalf 1) k : Set (SpatialCoordinates d))
+        ((UN n).restrict (oddGridCell z (3 * r) h3r (triadicHalf 1) k).isOpen
+          (hcellsub k)) ≤ Bcell k)
+    (hCellHolder : ∀ (n : ℕ) (k : OddGridIndex d (triadicHalf 1)),
+      (∀ x ∈ closure (oddGridCell z (3 * r) h3r (triadicHalf 1) k :
+          Set (SpatialCoordinates d)),
+        ∀ y ∈ closure (oddGridCell z (3 * r) h3r (triadicHalf 1) k :
+          Set (SpatialCoordinates d)),
+          |(UN n).toFun x - (UN n).toFun y| ≤ Hcell k * dist x y ^ alpha) ∧
+      (∀ x ∈ closure (oddGridCell z (3 * r) h3r (triadicHalf 1) k :
+          Set (SpatialCoordinates d)),
+        |(UN n).toFun x| ≤ Hcell k))
+    (G : DomainL2 (centeredCube z (3 * r) h3r) →L[ℝ]
+      DomainL2 (centeredCube z (3 * r) h3r))
+    (A : aux_limit_form_package_analytic_controls d hd z (3 * r) h3r S aC)
+    (GN : ℕ → DomainL2 (centeredCube z (3 * r) h3r) →L[ℝ]
+      DomainL2 (centeredCube z (3 * r) h3r))
+    (hGN : ∀ n f, GN n f =
+      (responseSolution S (aC n) ((sobolevVolumeLoad f).comp S.space.subtypeL)).val.1)
+    (hG : Tendsto GN atTop (𝓝 G))
+    (E : SubdiffusiveProcess.DirichletForm
+      (volume.restrict (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))))
+    (hE : ∀ v, E.energy v = limitFormEnergy G v)
+    (hcore : ∃ C, SubdiffusiveProcess.DirichletForm.IsCoreOn E.toClosedForm
+      (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d)) C)
+    (Gamma : SubdiffusiveProcess.DirichletForm.EnergyMeasure E.toClosedForm) :
+    ∃ (U : DomainL2 (centeredCube z (3 * r) h3r)) (Uc : SpatialCoordinates d → ℝ),
+      U ∈ E.domain ∧
+      ContinuousOn Uc (closure (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))) ∧
+      (U : SpatialCoordinates d → ℝ)
+        =ᵐ[volume.restrict (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))] Uc ∧
+      TendstoUniformlyOn (fun n => (UN n).toFun) Uc atTop
+        (closure (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))) ∧
+      Tendsto (fun n => (UNS n).val.1) atTop (𝓝 U) := by
+  classical
+  let Q := centeredCube z (3 * r) h3r
+  let cell : OddGridIndex d (triadicHalf 1) → Set (SpatialCoordinates d) :=
+    fun k => (oddGridCell z (3 * r) h3r (triadicHalf 1) k : Set (SpatialCoordinates d))
+  let D : OddGridIndex d (triadicHalf 1) → Submodule ℝ (DomainL2 Q) :=
+    fun k => E.toClosedForm.killedCoreClosure (cell k)
+  have hD : ∀ k, _root_.SubdiffusiveProcess.DirichletForm.IsKilledDomain E.toClosedForm (cell k) (D k) :=
+    fun k => _root_.SubdiffusiveProcess.DirichletForm.ClosedForm.isKilledDomain_killedCoreClosure _ _
+  have hTruncate : ∀ k, ∀ w ∈ E.domain, ∀ wc : SpatialCoordinates d → ℝ,
+      ContinuousOn wc (closure (Q : Set (SpatialCoordinates d))) →
+      (w : SpatialCoordinates d → ℝ) =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))] wc →
+      (∀ x ∈ frontier (cell k), wc x = 0) →
+      ∀ wq : DomainL2 Q,
+      (wq : SpatialCoordinates d → ℝ) =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))]
+        (closure (cell k)).indicator wc → wq ∈ D k := by
+    intro k w hw wc hwc hrep hzero wq hwq
+    exact (aux_mfd_prop_boundary_zero_trace d hd z
+      (oddGridCenter z (3 * r) (triadicHalf 1) k)
+      (3 * r) (3 * r / (2 * (triadicHalf 1 : ℝ) + 1)) h3r
+      (div_pos h3r (by positivity)) (hcellsub k) E Gamma hcore
+      (D k) (hD k) w hw wc hwc hrep hzero wq hwq).1
+  let F : ℕ → SpatialCoordinates d → ℝ := fun n => (UN n).toFun
+  let C : OddGridIndex d (triadicHalf 1) → Set (SpatialCoordinates d) :=
+    fun k => closure (cell k)
+  have hcover : (⋃ k, C k) = closure (Q : Set (SpatialCoordinates d)) :=
+    oddGridCell_closure_iUnion_eq_closure_centeredCube z h3r (triadicHalf 1)
+  have hequi : ∀ x ∈ closure (Q : Set (SpatialCoordinates d)), ∀ eps > 0,
+      ∃ delta > 0, ∀ y ∈ closure (Q : Set (SpatialCoordinates d)),
+        dist y x < delta → ∀ n, |F n y - F n x| < eps := by
+    intro x _ eps heps
+    obtain ⟨delta, hdelta, h⟩ := aux_prop_boundary_equi_holder C
+      (fun _ => isClosed_closure) F Hcell alpha halpha
+      (fun n k => (hCellHolder n k).1) x eps heps
+    exact ⟨delta, hdelta, fun y hy => h y (hcover ▸ hy)⟩
+  have hbd : ∀ x ∈ closure (Q : Set (SpatialCoordinates d)), ∀ n,
+      |F n x| ≤ ∑ k, |Hcell k| := by
+    intro x hx n
+    exact aux_prop_boundary_cover_bound C F Hcell
+      (fun n k => (hCellHolder n k).2) x (hcover ▸ hx) n
+  have hW : ∀ n, ((UNS n).val.1 : SpatialCoordinates d → ℝ)
+      =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))] F n := by
+    intro n
+    have h := congrArg Prod.fst (hUNrep n)
+    change (UNS n).val.1 = (sobolevDataOfH1 (UN n)).1 at h
+    rw [h]
+    exact sobolevDataOfH1_fst_coeFn (UN n)
+  obtain ⟨E0, hE0⟩ := aux_prop_boundary_energy_bound z r h3r S a aC hacont haC UN UNS
+    hUNrep hcellsub Bcell hCellEnergy
+  let P : (SpatialCoordinates d → ℝ) → Prop := fun gc =>
+    ∃ u : DomainL2 Q, u ∈ E.domain ∧
+      ContinuousOn gc (closure (Q : Set (SpatialCoordinates d))) ∧
+      (u : SpatialCoordinates d → ℝ) =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))] gc ∧
+      (∀ k, ∀ x ∈ frontier (cell k), gc x = beta x) ∧
+      (∀ k w, w ∈ D k → E.form u w = 0)
+  have hcompact : ∀ ns : ℕ → ℕ, Tendsto ns atTop atTop →
+      ∃ (ms : ℕ → ℕ) (gc : SpatialCoordinates d → ℝ), P gc ∧
+        TendstoUniformlyOn (fun n => F (ns (ms n))) gc atTop
+          (closure (Q : Set (SpatialCoordinates d))) := by
+    intro ns hns
+    obtain ⟨ms, u, gc, hms, hgc, hurep, hunif, huL2⟩ :=
+      SubdiffusiveProcess.Compactness.exists_cube_uniform_l2_cluster z (3 * r) h3r F
+        (fun n => (UNS n).val.1) hW _ hequi hbd ns
+    let sigma : ℕ → ℕ := fun n => ns (ms n)
+    have hsigma : Tendsto sigma atTop atTop := hns.comp hms.tendsto_atTop
+    let As := aux_limit_form_package_controls_reindex A sigma
+    have hM := limit_form_package_controls hS As (fun n => GN (sigma n)) G
+      (fun n => hGN (sigma n)) (hG.comp hsigma)
+    have hLower : ∀ (vn : ℕ → S.space) (v : DomainL2 Q),
+        (∀ f, Tendsto (fun n => inner ℝ f (vn n).val.1) atTop (𝓝 (inner ℝ f v))) →
+        E.energy v ≤ liminf (fun n =>
+          (responseForm S (aC (sigma n)) (vn n) (vn n) : EReal)) atTop := by
+      intro vn v hw
+      rw [hE]
+      exact hM.lower vn v hw
+    have hRecovery : ∀ v ∈ E.domain, ∃ vn : ℕ → S.space,
+        Tendsto (fun n => ((vn n).val.1,
+          (responseForm S (aC (sigma n)) (vn n) (vn n) : EReal))) atTop
+          (𝓝 (v, E.energy v)) := by
+      intro v hv
+      have hv' : v ∈ limitFormDomain G := by
+        rw [← aux_limit_form_package_domain_eq_of_energy _ G hE]
+        exact hv
+      simpa only [hE] using hM.recovery v hv'
+    have hEM := aux_mfd_prop_boundary_energy_measures hd z (3 * r) h3r S hS
+      (fun n => aC (sigma n)) G As (fun n => GN (sigma n))
+      (fun n => hGN (sigma n)) (hG.comp hsigma)
+      E hE hcore Gamma
+    have hdom : u ∈ E.domain := aux_prop_boundary_limit_mem_domain
+      E.toClosedForm S (fun n => aC (sigma n)) hLower
+      (fun n => UNS (sigma n)) u huL2 E0 (fun n => hE0 (sigma n))
+    have hboundary : ∀ k, ∀ x ∈ frontier (cell k), gc x = beta x := by
+      intro k x hx
+      have hxQ : x ∈ closure (Q : Set (SpatialCoordinates d)) :=
+        closure_mono (hcellsub k) (frontier_subset_closure hx)
+      have h1 := hunif.tendsto_at hxQ
+      have h2 : Tendsto (fun _ : ℕ => beta x) atTop (𝓝 (gc x)) :=
+        h1.congr (fun n => hUNcellb (sigma n) k x hx)
+      exact tendsto_nhds_unique h2 tendsto_const_nhds
+    have horth : ∀ k w, w ∈ D k → E.form u w = 0 := by
+      intro k
+      apply aux_prop_boundary_form_zero_of_core (hD k) hdom
+      exact aux_mfd_prop_boundary_harmonic_core_on_open hd As.interpolation z r h3r
+        E Gamma S hS (fun n => a (sigma n)) (fun n => aC (sigma n))
+        (fun n => hacont (sigma n)) (fun n => haC (sigma n))
+        (fun n => UN (sigma n)) (fun n => UNS (sigma n))
+        (fun n => hUNrep (sigma n)) u huL2 (cell k)
+        (oddGridCell z (3 * r) h3r (triadicHalf 1) k).isOpen (hcellsub k)
+        (fun n => hUNharm (sigma n) k) As.t As.t_lower hLower hRecovery
+        (fun _ => As.K) (fun _ => As.K_pos.le) As.K (fun _ => le_rfl)
+        (fun w => (As.coercive 0 w).1) (fun n w => (As.coercive n w).2)
+        As.cutoffs hEM.2.2 E0 (fun n => hE0 (sigma n)) hdom
+    exact ⟨ms, gc, ⟨u, hdom, hgc, hurep, hboundary, horth⟩, hunif⟩
+  have hunique : ∀ f g, P f → P g → Set.EqOn f g (closure (Q : Set (SpatialCoordinates d))) := by
+    rintro f g ⟨u, hu, hf, huf, hub, huo⟩ ⟨v, hv, hg, hvg, hvb, hvo⟩
+    have huv := aux_mfd_prop_boundary_cluster_unique z r h3r E G hE
+      D hD hTruncate beta f g u v hu hv hf hg huf hvg hub hvb huo hvo
+    subst v
+    exact aux_prop_boundary_eqOn_closure_of_ae z (3 * r) h3r f g hf hg (huf.symm.trans hvg)
+  obtain ⟨gc, ⟨u, hu, hgc, hurep, -, -⟩, hunif⟩ :=
+    SubdiffusiveProcess.Compactness.exists_tendstoUniformlyOn_of_unique_clusters F
+      (closure (Q : Set (SpatialCoordinates d))) P hcompact hunique
+  exact ⟨u, gc, hu, hgc, hurep, hunif,
+    cube_tendsto_of_uniformly_on z h3r F (fun n => (UNS n).val.1) hW gc u hurep
+      (tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.mp hunif)⟩
+
+/-- Compactness and cellwise harmonic uniqueness construct the full L2
+limit. This auxiliary has no supplied limit, convergence or uniqueness premise. -/
 theorem aux_mfd_prop_boundary_solution_limit
     (d : ℕ)
     (hd : 2 ≤ d)
@@ -309,130 +509,10 @@ theorem aux_mfd_prop_boundary_solution_limit
       TendstoUniformlyOn (fun n => (UN n).toFun) Uc atTop
         (closure (centeredCube z (3 * r) h3r : Set (SpatialCoordinates d))) ∧
       Tendsto (fun n => (UNS n).val.1) atTop (𝓝 U) := by
-  classical
-  let Q := centeredCube z (3 * r) h3r
-  let cell : OddGridIndex d (triadicHalf 1) → Set (SpatialCoordinates d) :=
-    fun k => (oddGridCell z (3 * r) h3r (triadicHalf 1) k : Set (SpatialCoordinates d))
-  let D : OddGridIndex d (triadicHalf 1) → Submodule ℝ (DomainL2 Q) :=
-    fun k => L.form.toClosedForm.killedCoreClosure (cell k)
-  have hD : ∀ k, _root_.SubdiffusiveProcess.DirichletForm.IsKilledDomain L.form.toClosedForm (cell k) (D k) :=
-    fun k => _root_.SubdiffusiveProcess.DirichletForm.ClosedForm.isKilledDomain_killedCoreClosure _ _
-  have hTruncate : ∀ k, ∀ w ∈ L.form.domain, ∀ wc : SpatialCoordinates d → ℝ,
-      ContinuousOn wc (closure (Q : Set (SpatialCoordinates d))) →
-      (w : SpatialCoordinates d → ℝ) =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))] wc →
-      (∀ x ∈ frontier (cell k), wc x = 0) →
-      ∀ wq : DomainL2 Q,
-      (wq : SpatialCoordinates d → ℝ) =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))]
-        (closure (cell k)).indicator wc → wq ∈ D k := by
-    intro k w hw wc hwc hrep hzero wq hwq
-    exact (aux_mfd_prop_boundary_zero_trace d hd z
-      (oddGridCenter z (3 * r) (triadicHalf 1) k)
-      (3 * r) (3 * r / (2 * (triadicHalf 1 : ℝ) + 1)) h3r
-      (div_pos h3r (by positivity)) (hcellsub k) L.form L.gamma L.core
-      (D k) (hD k) w hw wc hwc hrep hzero wq hwq).1
-  let F : ℕ → SpatialCoordinates d → ℝ := fun n => (UN n).toFun
-  let C : OddGridIndex d (triadicHalf 1) → Set (SpatialCoordinates d) :=
-    fun k => closure (cell k)
-  have hcover : (⋃ k, C k) = closure (Q : Set (SpatialCoordinates d)) :=
-    oddGridCell_closure_iUnion_eq_closure_centeredCube z h3r (triadicHalf 1)
-  have hequi : ∀ x ∈ closure (Q : Set (SpatialCoordinates d)), ∀ eps > 0,
-      ∃ delta > 0, ∀ y ∈ closure (Q : Set (SpatialCoordinates d)),
-        dist y x < delta → ∀ n, |F n y - F n x| < eps := by
-    intro x _ eps heps
-    obtain ⟨delta, hdelta, h⟩ := aux_prop_boundary_equi_holder C
-      (fun _ => isClosed_closure) F Hcell alpha halpha
-      (fun n k => (hCellHolder n k).1) x eps heps
-    exact ⟨delta, hdelta, fun y hy => h y (hcover ▸ hy)⟩
-  have hbd : ∀ x ∈ closure (Q : Set (SpatialCoordinates d)), ∀ n,
-      |F n x| ≤ ∑ k, |Hcell k| := by
-    intro x hx n
-    exact aux_prop_boundary_cover_bound C F Hcell
-      (fun n k => (hCellHolder n k).2) x (hcover ▸ hx) n
-  have hW : ∀ n, ((UNS n).val.1 : SpatialCoordinates d → ℝ)
-      =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))] F n := by
-    intro n
-    have h := congrArg Prod.fst (hUNrep n)
-    change (UNS n).val.1 = (sobolevDataOfH1 (UN n)).1 at h
-    rw [h]
-    exact sobolevDataOfH1_fst_coeFn (UN n)
-  obtain ⟨E0, hE0⟩ := aux_prop_boundary_energy_bound z r h3r S a aC hacont haC UN UNS
-    hUNrep hcellsub Bcell hCellEnergy
   obtain ⟨A⟩ := aux_limit_form_package_controls_of_bounds hd z (3 * r) h3r S G aC L.bounds
-  let P : (SpatialCoordinates d → ℝ) → Prop := fun gc =>
-    ∃ u : DomainL2 Q, u ∈ L.form.domain ∧
-      ContinuousOn gc (closure (Q : Set (SpatialCoordinates d))) ∧
-      (u : SpatialCoordinates d → ℝ) =ᵐ[volume.restrict (Q : Set (SpatialCoordinates d))] gc ∧
-      (∀ k, ∀ x ∈ frontier (cell k), gc x = beta x) ∧
-      (∀ k w, w ∈ D k → L.form.form u w = 0)
-  have hcompact : ∀ ns : ℕ → ℕ, Tendsto ns atTop atTop →
-      ∃ (ms : ℕ → ℕ) (gc : SpatialCoordinates d → ℝ), P gc ∧
-        TendstoUniformlyOn (fun n => F (ns (ms n))) gc atTop
-          (closure (Q : Set (SpatialCoordinates d))) := by
-    intro ns hns
-    obtain ⟨ms, u, gc, hms, hgc, hurep, hunif, huL2⟩ :=
-      SubdiffusiveProcess.Compactness.exists_cube_uniform_l2_cluster z (3 * r) h3r F
-        (fun n => (UNS n).val.1) hW _ hequi hbd ns
-    let sigma : ℕ → ℕ := fun n => ns (ms n)
-    have hsigma : Tendsto sigma atTop atTop := hns.comp hms.tendsto_atTop
-    let As := aux_limit_form_package_controls_reindex A sigma
-    have hM := limit_form_package_controls hS As (fun n => L.response (sigma n)) G
-      (fun n => L.response_eq (sigma n)) (L.response_tendsto.comp hsigma)
-    have hLower : ∀ (vn : ℕ → S.space) (v : DomainL2 Q),
-        (∀ f, Tendsto (fun n => inner ℝ f (vn n).val.1) atTop (𝓝 (inner ℝ f v))) →
-        L.form.energy v ≤ liminf (fun n =>
-          (responseForm S (aC (sigma n)) (vn n) (vn n) : EReal)) atTop := by
-      intro vn v hw
-      rw [L.energy_eq]
-      exact hM.lower vn v hw
-    have hRecovery : ∀ v ∈ L.form.domain, ∃ vn : ℕ → S.space,
-        Tendsto (fun n => ((vn n).val.1,
-          (responseForm S (aC (sigma n)) (vn n) (vn n) : EReal))) atTop
-          (𝓝 (v, L.form.energy v)) := by
-      intro v hv
-      have hv' : v ∈ limitFormDomain G := by
-        rw [← aux_limit_form_package_domain_eq_of_energy _ G L.energy_eq]
-        exact hv
-      simpa only [L.energy_eq] using hM.recovery v hv'
-    have hEM := aux_mfd_prop_boundary_energy_measures hd z (3 * r) h3r S hS
-      (fun n => aC (sigma n)) G As (fun n => L.response (sigma n))
-      (fun n => L.response_eq (sigma n)) (L.response_tendsto.comp hsigma)
-      L.form L.energy_eq L.core L.gamma
-    have hdom : u ∈ L.form.domain := aux_prop_boundary_limit_mem_domain
-      L.form.toClosedForm S (fun n => aC (sigma n)) hLower
-      (fun n => UNS (sigma n)) u huL2 E0 (fun n => hE0 (sigma n))
-    have hboundary : ∀ k, ∀ x ∈ frontier (cell k), gc x = beta x := by
-      intro k x hx
-      have hxQ : x ∈ closure (Q : Set (SpatialCoordinates d)) :=
-        closure_mono (hcellsub k) (frontier_subset_closure hx)
-      have h1 := hunif.tendsto_at hxQ
-      have h2 : Tendsto (fun _ : ℕ => beta x) atTop (𝓝 (gc x)) :=
-        h1.congr (fun n => hUNcellb (sigma n) k x hx)
-      exact tendsto_nhds_unique h2 tendsto_const_nhds
-    have horth : ∀ k w, w ∈ D k → L.form.form u w = 0 := by
-      intro k
-      apply aux_prop_boundary_form_zero_of_core (hD k) hdom
-      exact aux_mfd_prop_boundary_harmonic_core_on_open hd As.interpolation z r h3r
-        L.form L.gamma S hS (fun n => a (sigma n)) (fun n => aC (sigma n))
-        (fun n => hacont (sigma n)) (fun n => haC (sigma n))
-        (fun n => UN (sigma n)) (fun n => UNS (sigma n))
-        (fun n => hUNrep (sigma n)) u huL2 (cell k)
-        (oddGridCell z (3 * r) h3r (triadicHalf 1) k).isOpen (hcellsub k)
-        (fun n => hUNharm (sigma n) k) As.t As.t_lower hLower hRecovery
-        (fun _ => As.K) (fun _ => As.K_pos.le) As.K (fun _ => le_rfl)
-        (fun w => (As.coercive 0 w).1) (fun n w => (As.coercive n w).2)
-        As.cutoffs hEM.2.2 E0 (fun n => hE0 (sigma n)) hdom
-    exact ⟨ms, gc, ⟨u, hdom, hgc, hurep, hboundary, horth⟩, hunif⟩
-  have hunique : ∀ f g, P f → P g → Set.EqOn f g (closure (Q : Set (SpatialCoordinates d))) := by
-    rintro f g ⟨u, hu, hf, huf, hub, huo⟩ ⟨v, hv, hg, hvg, hvb, hvo⟩
-    have huv := aux_mfd_prop_boundary_cluster_unique z r h3r L.form G L.energy_eq
-      D hD hTruncate beta f g u v hu hv hf hg huf hvg hub hvb huo hvo
-    subst v
-    exact aux_prop_boundary_eqOn_closure_of_ae z (3 * r) h3r f g hf hg (huf.symm.trans hvg)
-  obtain ⟨gc, ⟨u, hu, hgc, hurep, -, -⟩, hunif⟩ :=
-    SubdiffusiveProcess.Compactness.exists_tendstoUniformlyOn_of_unique_clusters F
-      (closure (Q : Set (SpatialCoordinates d))) P hcompact hunique
-  exact ⟨u, gc, hu, hgc, hurep, hunif,
-    cube_tendsto_of_uniformly_on z h3r F (fun n => (UNS n).val.1) hW gc u hurep
-      (tendstoUniformlyOn_iff_tendstoUniformly_comp_coe.mp hunif)⟩
+  exact aux_mfd_prop_boundary_solution_limit_of_controls d hd z r h3r S hS a aC
+    hacont haC UN UNS hUNrep hcellsub hUNharm beta hUNcellb alpha halpha Bcell Hcell
+    hCellEnergy hCellHolder G A L.response L.response_eq L.response_tendsto
+    L.form L.energy_eq L.core L.gamma
 
 end SubdiffusiveProcess.Paper

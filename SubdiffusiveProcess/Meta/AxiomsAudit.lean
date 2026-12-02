@@ -5,6 +5,7 @@ public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S04
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S06Deletion
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S07
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S08
+public import SubdiffusiveProcess.Paper.Foundations.AuditExports.RootedHarmonicCutoffs
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S09Deletion
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S10Extrema
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.S11Ellipticity
@@ -18,6 +19,9 @@ public import SubdiffusiveProcess.Paper.Foundations.AuditExports.RareTestsFamily
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.FoldedIterationTail
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.LimitingGoodCellWitness
 public import SubdiffusiveProcess.Paper.Foundations.AuditExports.AdditionalConditionWitness
+public import SubdiffusiveProcess.Paper.Foundations.AuditExports.LocalNormalizationAllTraces
+public import SubdiffusiveProcess.Paper.Foundations.AuditExports.LocalNormalizationFinite
+public import SubdiffusiveProcess.Paper.Foundations.AuditExports.LocalNormalizationHolder
 
 #print axioms SubdiffusiveProcess.process_convergence
 #print axioms SubdiffusiveProcess.process_convergence_precise
@@ -30,6 +34,7 @@ public import SubdiffusiveProcess.Paper.Foundations.AuditExports.AdditionalCondi
 #print axioms SubdiffusiveProcess.AuditExports.conditioningEstimate
 #print axioms SubdiffusiveProcess.AuditExports.normalizedPotential_coefficient
 #print axioms SubdiffusiveProcess.AuditExports.cutoffClauses
+#print axioms SubdiffusiveProcess.AuditExports.rooted_harmonic_cutoff_clauses
 #print axioms SubdiffusiveProcess.AuditExports.borelWeights_deletion
 #print axioms SubdiffusiveProcess.AuditExports.cutoff_extrema_moments
 #print axioms SubdiffusiveProcess.AuditExports.cell_ellipticity_uniform
@@ -51,5 +56,8 @@ public import SubdiffusiveProcess.Paper.Foundations.AuditExports.AdditionalCondi
 #print axioms SubdiffusiveProcess.AuditExports.limiting_good_cell_witness_of_limits
 #print axioms SubdiffusiveProcess.AuditExports.limiting_good_cell_witness
 #print axioms SubdiffusiveProcess.AuditExports.additional_condition_witness
+#print axioms SubdiffusiveProcess.Paper.cutoff_dirichletResponse_normalization
+#print axioms SubdiffusiveProcess.Paper.holder_boundary_minima_scale
+#print axioms SubdiffusiveProcess.Paper.boundary_energy_sets_normalization
 #print axioms SubdiffusiveProcess.SDE.cutoff_solution_law
 #print axioms SubdiffusiveProcess.SDE.finiteDimensional_cutoff_path_kernel_solutionLaw

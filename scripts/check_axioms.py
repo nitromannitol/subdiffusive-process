@@ -39,7 +39,11 @@ audit_exports = {
     'SubdiffusiveProcess.AuditExports.resamplingEstimate',
     'SubdiffusiveProcess.AuditExports.response_bank_fixed_cube_translations',
     'SubdiffusiveProcess.AuditExports.response_bank_fixed_cube_translations_of_infrared',
+    'SubdiffusiveProcess.AuditExports.rooted_harmonic_cutoff_clauses',
     'SubdiffusiveProcess.AuditExports.theoremA_nongaussian',
+    'SubdiffusiveProcess.Paper.boundary_energy_sets_normalization',
+    'SubdiffusiveProcess.Paper.cutoff_dirichletResponse_normalization',
+    'SubdiffusiveProcess.Paper.holder_boundary_minima_scale',
 }
 expected |= audit_exports
 sde_identification = {

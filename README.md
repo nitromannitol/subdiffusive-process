@@ -208,12 +208,12 @@ This holds almost surely for every cutoff `N` and starting point.
   [`SubdiffusiveProcessAudit/`](SubdiffusiveProcessAudit/) each contain one intentional
   statement-level `sorry`, which the corresponding solution proves.
 - **Standard axioms only.** The axiom report of each of the 4 main theorems lists exactly
-  `propext`, `Classical.choice` and `Quot.sound`. So does that of each of the 28 theorems of
+  `propext`, `Classical.choice` and `Quot.sound`. So does that of each of the 32 theorems of
   the [audit exports](CORRESPONDENCE.md#audit-exports) named there by its full name, and of
   the 2 theorems that identify the cutoff diffusions with the solutions of the stochastic
   differential equation.
   [`SubdiffusiveProcess/Meta/AxiomsAudit.lean`](SubdiffusiveProcess/Meta/AxiomsAudit.lean)
-  prints these 34 reports, and `scripts/check_axioms.py` fails on any other axiom, on `sorryAx`,
+  prints these 38 reports, and `scripts/check_axioms.py` fails on any other axiom, on `sorryAx`,
   on a missing or an unexpected report.
 - **No warnings.** `lake build` compiles the library with no warnings and no errors, and the
   continuous-integration build rejects any warning.
