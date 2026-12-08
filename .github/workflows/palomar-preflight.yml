@@ -1,0 +1,34 @@
+name: Palomar preflight
+
+# Manual, advisory mechanical preflight: runs Palomar's own verifier (the
+# reusable workflow of PalomarRegistry/PalomarSubmission, pinned to one full
+# commit) on this repository at the commit the run is started on, for one
+# Comparator configuration. The report is a run artifact. It is not a
+# registry submission.
+"on":
+  workflow_dispatch:
+    inputs:
+      comparator_config_path:
+        description: Repository-relative path of one Comparator configuration
+        required: true
+        type: string
+      request_id:
+        description: Exactly 12 lowercase letters or digits naming the report
+        required: true
+        default: preflight001
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"comparator_config_path":"{0}","authorization_relationship":"I am a responsible author or maintainer"}}', inputs.comparator_config_path) }}
