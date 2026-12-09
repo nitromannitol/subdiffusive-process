@@ -327,5 +327,6 @@ European Union's Horizon 2020 research and innovation programme (grant agreement
 
 ## License
 
-The Lean library, software, documentation and included paper are distributed under the
+The Lean library, software, documentation and included paper (every file in [`paper/`](paper/): its
+LaTeX source, bibliography, figures, PDF and arXiv source archive) are distributed under the
 [Apache License 2.0](LICENSE). Cited third-party works and dependencies retain their own licenses.
