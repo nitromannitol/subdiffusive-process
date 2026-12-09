@@ -44,7 +44,7 @@ sources:
       CORRESPONDENCE.md maps the statements of that version to Lean declarations, and
       its labels were checked against that version. Theorems A, B and C of the
       introduction are formalized as stated there.
-    license: "authors' copyright; included with the authors' permission, publication licence not yet chosen"
+    license: "Apache-2.0"
     author_endorsement: "participated"
 
 related_formalizations:

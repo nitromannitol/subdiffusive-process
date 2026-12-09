@@ -33,6 +33,5 @@ pdflatex -no-shell-escape multifractal.tex
 pdflatex -no-shell-escape multifractal.tex
 ```
 
-**Rights.** The paper is by Scott Armstrong, Ahmed Bou-Rabee and Tuomo Kuusi, and is included
-with their permission. Its publication licence has not been chosen. The repository's
-Apache-2.0 licence ([`LICENSE`](../LICENSE)) is the licence of the Lean development.
+**Rights.** The paper is by Scott Armstrong, Ahmed Bou-Rabee and Tuomo Kuusi, and is distributed
+with the repository under the Apache License 2.0 ([`LICENSE`](../LICENSE)).
