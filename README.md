@@ -94,7 +94,8 @@ measures the difference of solutions, gradients and fluxes.
    scale `m`, there is a random minimal scale `𝓛_L(γ,m)` with
    `P[𝓛_L(γ,m) > k] ≤ C exp(−(1−γ)² (k−C)₊ / (C δ² |log δ|))` for every `k ∈ ℕ`. Almost
    surely, for every `L` and `m`, every `a_L`-harmonic function `u` on the cube `□_m`
-   of side `3ᵐ` and every cube `z + □_n ⊆ □_{m−1}` with `n ≤ m − 𝓛_L(γ,m)` satisfy
+   of side `3ᵐ` and every cube `z + □_n ⊆ □_{m−1}` with center `z ∈ 3ⁿℤᵈ` and
+   `n ≤ m − 𝓛_L(γ,m)` satisfy
    `‖u − (u)_{z+□_n}‖_{L²(z+□_n)} ≤ C 3^(−γ(m−n)) ‖u − (u)_{□_m}‖_{L²(□_m)}` and
    `‖a_L^{1/2} ∇u‖_{L²(z+□_n)} ≤ C 3^((1−γ)(m−n)) ‖a_L^{1/2} ∇u‖_{L²(□_m)}`
    (all norms are averaged over their cube).
