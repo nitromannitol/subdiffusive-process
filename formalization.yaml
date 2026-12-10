@@ -210,10 +210,9 @@ fidelity:
     event) with the paper's order of quantifiers. The cutoff process of index 0 is
     clock-normalized by the factor ahom_0, which the physical time factor cancels. Cubes
     use the sup norm and energies the Euclidean norm. The size in (g2) uses the sup norm
-    on space, its dual (l1) norm on gradients and the Lipschitz seminorm of the gradient
-    for these norms, where the paper uses Euclidean norms; this size is at most d times
-    the paper's, so the paper's (g2) with delta gives the Lean (g2) with d delta, and at
-    the same delta the Lean (g2) is the stronger assumption. Theorem B uses volume-normalized
+    on space, its dual (l1) norm on gradients and the Lipschitz constant of the gradient
+    for these norms, as the paper fixes for (g2) (Function spaces paragraph,
+    paper/multifractal.tex:514). Theorem B uses volume-normalized
     componentwise duals of H^1_0 as negative norms and the sum of the L2 sizes of a
     function, its gradient and its Hessian as the H^2 norm, and defines ahom_m as the
     infimum over cube scales of the normalized trace of the expected coarse-grained matrix,

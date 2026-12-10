@@ -75,10 +75,8 @@ find where each result is proved. The paper is included under [`paper/`](paper/)
    the normalization, giving the paper's clock `3^(2N) / ahom_N`.
 6. **Norms and conventions.** Cubes and balls use the sup norm; quadratic energies use the
    Euclidean norm. The size in (g2) uses the sup norm on space, its
-   dual (ℓ¹) norm on gradients and the Lipschitz seminorm of the gradient for these norms, where
-   the paper uses Euclidean norms; this size is at most `d` times the paper's, so the paper's (g2)
-   with `δ` gives the Lean (g2) with `dδ`, and at the same `δ` the Lean (g2) is the stronger
-   assumption. In Theorem B, the negative norms are the volume-normalized, componentwise
+   dual (`ℓ¹`) norm on gradients and the Lipschitz constant of the gradient for these norms, as the
+   paper fixes for (g2) (Function spaces paragraph, `paper/multifractal.tex:514`). In Theorem B, the negative norms are the volume-normalized, componentwise
    duals of `H¹₀` (tests vanish on the boundary), and the `H²` norm of the boundary datum is
    the sum of the `L²` sizes of the function, its gradient and its Hessian; another
    equivalent `H²` norm changes only the constants. The effective diffusivity `ahom_m` is
