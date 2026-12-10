@@ -36,4 +36,5 @@ references:
         given-names: Ahmed
       - family-names: Kuusi
         given-names: Tuomo
-    notes: "The paper formalized by this repository (preprint forthcoming). Its source and PDF are in paper/."
+    url: "https://arxiv.org/abs/2610.12335"
+    notes: "The paper formalized by this repository (arXiv:2610.12335). Its source and PDF are in paper/."

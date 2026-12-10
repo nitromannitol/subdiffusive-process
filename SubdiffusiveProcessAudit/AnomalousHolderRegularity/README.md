@@ -18,9 +18,11 @@ function with `liminf_{R→∞} R^(−γ_reg) inf_c ‖u − c‖_{L²(B_R)} = 0
   of the model's law to that set. The set is measurable and has probability one (the library
   lemmas `measurableSet_anchoredC11GoodSet` and `measure_anchoredC11GoodSet_eq_one`), so the
   pullback is the model's probability law and the statement is not vacuous.
-- *Assumption (g2)* is encoded as in the paper: `E exp(δ⁻² (X⁺)²) ≤ 2`, where `X` is the sum of the
-  supremum of `|γ₀|`, of `|∇γ₀|` and the Lipschitz constant of `∇γ₀` on the unit cube. Cubes and
-  balls use the sup norm.
+- *Assumption (g2)* is encoded as `E exp(δ⁻² (X⁺)²) ≤ 2`, where `X` is the sum of the supremum of
+  `|γ₀|`, of `|∇γ₀|` and the Lipschitz constant of `∇γ₀` on the unit cube. Cubes and balls use the
+  sup norm, gradients its dual (ℓ¹) norm, and the Lipschitz constant is taken for these norms; the paper uses
+  Euclidean norms. `X` is at most `d` times the paper's size, so the paper's (g2) with `δ` gives
+  this (g2) with `dδ`, and at the same `δ` this (g2) is the stronger assumption.
 - *The Liouville hypothesis* "`liminf = 0`" is encoded as "for every `ε > 0`, the normalized
   oscillation is below `ε R^(γ_reg)` for arbitrarily large `R`". The conclusion is that the function
   agrees almost everywhere with a constant, that is, it has a constant continuous
